@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous Agent &amp; MCP Lab — VoxSkills | Gene Da Rocha</title>
+  <meta name="description" content="Interactive Autonomous AI Agent & Model Context Protocol (MCP) Simulator. Build multi-agent routing, tool calling, and zero-trust evaluation workflows.">
+  <meta name="keywords" content="AI Agent Lab, MCP Protocol, Multi-Agent Architecture, DeepEval, Zero-Trust AI, Gene Da Rocha, VoxSkills">
+  <link rel="canonical" href="https://genedarocha.com/academy/agent-lab.html">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" href="../favicon-option1.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #0f0e11; --paper: #f7f5f0; --paper2: #efece6; --paper3: #e8e4dc;
+      --card-bg: #ffffff;
+      --text: #0f0e11; --text2: #4a4558; --text3: #7a7490;
+      --rule: rgba(15, 14, 17, 0.1); --rule2: rgba(15, 14, 17, 0.05);
+      --accent: #5b4fff; --accent-hover: #483be8;
+      --accent2: #ff5c35; --accent3: #00c896;
+      --accent-light: rgba(91, 79, 255, 0.08);
+      --glow: rgba(91, 79, 255, 0.18);
+      --terminal-bg: #0c0b12; --terminal-text: #38ef7d;
+      --radius: 12px; --radius-lg: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f7f5f0; --paper: #0f0e11; --paper2: #161420; --paper3: #1e1b28;
+        --card-bg: #151320;
+        --text: #f0eee9; --text2: #a09ab8; --text3: #756e90;
+        --rule: rgba(247, 245, 240, 0.09); --rule2: rgba(247, 245, 240, 0.04);
+        --accent-light: rgba(91, 79, 255, 0.16);
+        --glow: rgba(91, 79, 255, 0.28);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper); color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 1000; padding: 0.95rem 0;
+      border-bottom: 1px solid var(--rule); background: var(--paper);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; }
+    .nav-logo-svg { height: 44px; width: auto; display: block; }
+    .nav-brand-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      background: var(--accent-light); color: var(--accent);
+      padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(91,79,255,0.25);
+    }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { font-size: 13px; font-weight: 500; color: var(--text3); transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-cta-btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 8px;
+      background: var(--accent); color: #fff; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* HERO */
+    .lab-hero { padding: 3.5rem 0 2rem; text-align: center; }
+    .lab-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(91, 79, 255, 0.12); color: var(--accent);
+      border: 1px solid rgba(91, 79, 255, 0.3); padding: 5px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 700;
+      font-family: 'JetBrains Mono', monospace; margin-bottom: 1.25rem;
+    }
+    .lab-hero h1 {
+      font-family: 'Fraunces', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .lab-hero p { font-size: 1.1rem; color: var(--text2); max-width: 720px; margin: 0 auto 2rem; }
+
+    /* AGENT STUDIO WORKBENCH */
+    .studio-grid {
+      display: grid; grid-template-columns: 360px 1fr; gap: 2rem; margin-bottom: 4rem;
+    }
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .studio-panel {
+      background: var(--card-bg); border: 1px solid var(--rule);
+      border-radius: var(--radius-lg); padding: 1.75rem;
+      display: flex; flex-direction: column;
+    }
+    .panel-header {
+      font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 700;
+      margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .agent-form-group { margin-bottom: 1.25rem; }
+    .agent-form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 6px; }
+    .agent-select, .agent-input {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--rule);
+      background: var(--paper2); color: var(--text); font-size: 13px; outline: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tool-checkboxes { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .tool-pill {
+      background: var(--paper2); border: 1px solid var(--rule); border-radius: 8px;
+      padding: 8px 12px; font-size: 12.5px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tool-pill:hover { border-color: var(--accent); }
+    .tool-pill input { accent-color: var(--accent); }
+
+    .run-pipeline-btn {
+      width: 100%; padding: 12px; background: var(--accent); color: #fff; border: none;
+      border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s ease; margin-top: 1rem;
+    }
+    .run-pipeline-btn:hover { background: var(--accent-hover); box-shadow: 0 4px 14px var(--glow); }
+
+    /* AGENT TRACE VISUALIZER */
+    .trace-display {
+      background: var(--terminal-bg); border-radius: var(--radius-lg);
+      border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      color: #cbd5e1; height: 560px; overflow-y: auto; display: flex; flex-direction: column;
+    }
+    .trace-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 1rem;
+      font-size: 11px; color: #888;
+    }
+    .trace-step {
+      margin-bottom: 12px; padding: 10px 14px; border-radius: 8px;
+      background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent);
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .trace-step.tool { border-left-color: #00c896; }
+    .trace-step.safety { border-left-color: #ff5c35; }
+    .trace-step.success { border-left-color: #38ef7d; background: rgba(56,239,125,0.05); }
+
+    /* METRICS SUMMARY BAR */
+    .metrics-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .metric-card {
+      background: var(--card-bg); border: 1px solid var(--rule); border-radius: 12px;
+      padding: 1.25rem; text-align: center;
+    }
+    .metric-val { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 900; color: var(--text); }
+    .metric-name { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text3); font-weight: 700; }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../index.html" class="nav-logo" aria-label="Gene Da Rocha Home">
+          <img src="../images/logo-option1.svg" alt="Gene Da Rocha" class="nav-logo-svg">
+        </a>
+        <span class="nav-brand-badge">VOXSKILLS AGENT LAB</span>
+      </div>
+      <div class="nav-right">
+        <a href="index.html" class="nav-link">Academy Home</a>
+        <a href="linux-lab.html" class="nav-link">Linux Lab</a>
+        <a href="store.html" class="nav-link">PDF Store</a>
+        <a href="https://genedarocha.substack.com" target="_blank" class="nav-link">Substack ↗</a>
+        <a href="https://calendly.com/gene-darocha-voxstar/30min" target="_blank" class="nav-cta-btn">Book Strategy Call ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="site-wrap lab-hero">
+    <div class="lab-hero-badge">🤖 MCP PROTOCOL SIMULATOR</div>
+    <h1>Autonomous AI Agent &amp; MCP Lab</h1>
+    <p>
+      Inspect real-time agent intent decomposition, tool server execution, ATL-Trust zero-trust boundary gates, and automated DeepEval verification.
+    </p>
+  </header>
+
+  <main class="site-wrap">
+
+    <!-- METRICS -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-val" id="mLatency">410ms</div>
+        <div class="metric-name">Average Execution Latency</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" id="mFaith">0.99</div>
+        <div class="metric-name">DeepEval Faithfulness</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" id="mTools">3/3</div>
+        <div class="metric-name">MCP Tools Verified</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" style="color:#00c896;">PASSED</div>
+        <div class="metric-name">Zero-Trust Intent Gate</div>
+      </div>
+    </div>
+
+    <!-- WORKBENCH -->
+    <div class="studio-grid">
+      
+      <!-- CONTROLS -->
+      <div class="studio-panel">
+        <div class="panel-header">
+          <span>⚙️ Agent Architecture</span>
+          <span style="font-size:11px; font-family:'JetBrains Mono'; color:var(--accent);">v3.2</span>
+        </div>
+
+        <div class="agent-form-group">
+          <label class="agent-form-label">Foundation Model</label>
+          <select class="agent-select" id="modelSelect">
+            <option value="claude-3-7-sonnet">Claude 3.7 Sonnet (Reasoning Engine)</option>
+            <option value="gpt-4o">GPT-4o (Function Calling)</option>
+            <option value="deepseek-r1">DeepSeek-R1 (Local On-Prem)</option>
+          </select>
+        </div>
+
+        <div class="agent-form-group">
+          <label class="agent-form-label">User Task / Objective</label>
+          <select class="agent-select" id="taskGoal">
+            <option value="rag_sync">1. Audit Supabase pgvector &amp; evaluate RAG answers</option>
+            <option value="aeo_scan">2. Run Answer Engine Optimization scan for LLMs</option>
+            <option value="finance_action">3. Execute zero-trust protected financial refund</option>
+          </select>
+        </div>
+
+        <div class="agent-form-group">
+          <label class="agent-form-label">Enabled MCP Tool Servers</label>
+          <div class="tool-checkboxes">
+            <label class="tool-pill">
+              <span>🗄️ Supabase pgvector MCP</span>
+              <input type="checkbox" checked disabled>
+            </label>
+            <label class="tool-pill">
+              <span>🧪 DeepEval Evaluator MCP</span>
+              <input type="checkbox" checked disabled>
+            </label>
+            <label class="tool-pill">
+              <span>🛡️ ATL-Trust Zero-Trust Proxy</span>
+              <input type="checkbox" checked disabled>
+            </label>
+          </div>
+        </div>
+
+        <button class="run-pipeline-btn" id="runTraceBtn">
+          ⚡ Execute Autonomous Agent Trajectory
+        </button>
+
+        <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px dashed var(--rule); text-align:center;">
+          <div style="font-size:11.5px; color:var(--text3); margin-bottom:6px;">MASTER THIS ARCHITECTURE</div>
+          <a href="store.html" style="font-size:12.5px; font-weight:700; color:var(--accent);">Building Enterprise Multi-Agent Systems Book ↗</a>
+        </div>
+      </div>
+
+      <!-- TRACE VISUALIZER -->
+      <div class="trace-display" id="traceContainer">
+        <div class="trace-top">
+          <span>AGENT EXECUTION TRACE LOGGER</span>
+          <span>Status: IDLE</span>
+        </div>
+        <div style="color:#64748b; font-size:13px; text-align:center; margin-top:140px;" id="tracePlaceholder">
+          Click "Execute Autonomous Agent Trajectory" to watch multi-agent tool execution in real-time.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOOK / WORKBOOK COMPANION BANNER -->
+    <div style="background:linear-gradient(135deg, var(--paper2) 0%, var(--paper3) 100%); border:1px solid var(--rule); border-radius:var(--radius-lg); padding:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; margin-bottom:4rem;">
+      <div>
+        <h3 style="font-family:'Fraunces',serif; font-size:1.35rem; margin-bottom:4px;">Ready to build production agent systems?</h3>
+        <p style="font-size:13.5px; color:var(--text2); max-width:600px;">
+          Get the 220-page digital book with full GitHub repository access to 8 enterprise multi-agent systems and MCP tool servers.
+        </p>
+      </div>
+      <a href="store.html" style="background:var(--accent); color:#fff; font-size:13px; font-weight:600; padding:10px 20px; border-radius:8px;">
+        Explore Books &amp; Guides ($19 - $39) ↗
+      </a>
+    </div>
+
+  </main>
+
+  <script>
+    const runTraceBtn = document.getElementById('runTraceBtn');
+    const traceContainer = document.getElementById('traceContainer');
+    const taskGoal = document.getElementById('taskGoal');
+    const modelSelect = document.getElementById('modelSelect');
+
+    const tracePlans = {
+      rag_sync: [
+        { type: 'step', text: '1. [ORCHESTRATOR] Initialized session using ' + modelSelect.value + '. Parsing user query embeddings.' },
+        { type: 'tool', text: '2. [MCP: pgvector_tool] Executing semantic search across 24,000 embedded documentation chunks (distance: 0.18).' },
+        { type: 'step', text: '3. [CONTEXT REFINEMENT] Retrieved 4 ground-truth context blocks. Synthesizing draft answer.' },
+        { type: 'safety', text: '4. [MCP: deepeval_worker] Testing output: Faithfulness: 0.99, Hallucination: 0.01, Relevancy: 0.97. Guardrails passed.' },
+        { type: 'success', text: '5. [FINAL RESPONSE] Verified and dispatches clean, cited response to client (Latency: 380ms).' }
+      ],
+      aeo_scan: [
+        { type: 'step', text: '1. [ORCHESTRATOR] Ingesting domain entity graph for genedarocha.com...' },
+        { type: 'tool', text: '2. [MCP: jsonld_tool] Inspecting @type: Organization, Person, FAQPage schemas. Validation status: 100% compliant.' },
+        { type: 'tool', text: '3. [MCP: perplexity_probe] Simulating conversational prompt query on 5 LLM indices.' },
+        { type: 'safety', text: '4. [ATL-TRUST CHECK] Entity citation verified across ChatGPT, Claude, and Gemini.' },
+        { type: 'success', text: '5. [REPORT READY] AEO Confidence Grade: A+ (Answer Readiness score: 96/100).' }
+      ],
+      finance_action: [
+        { type: 'step', text: '1. [INTENT PARSER] Intercepted user request to execute refund transaction #TX-90412 ($24.00).' },
+        { type: 'safety', text: '2. [ATL-TRUST POLICY GATE] Analyzing outbound action against strict boundary policies...' },
+        { type: 'safety', text: '3. [VALIDATION] User authorization token verified. Destination account matches customer record.' },
+        { type: 'tool', text: '4. [MCP: stripe_connector] Dispatched refund call. Transaction hash: 0x9f1a234b.' },
+        { type: 'success', text: '5. [AUDIT LOGGED] Cryptographic audit trail appended to PostgreSQL immutable ledger.' }
+      ]
+    };
+
+    runTraceBtn.addEventListener('click', () => {
+      const selected = taskGoal.value;
+      const steps = tracePlans[selected];
+      traceContainer.innerHTML = `
+        <div class="trace-top">
+          <span>AGENT EXECUTION TRACE LOGGER</span>
+          <span style="color:#38ef7d; font-weight:700;">● EXECUTING PIPELINE</span>
+        </div>
+      `;
+
+      let i = 0;
+      const timer = setInterval(() => {
+        if (i < steps.length) {
+          const step = steps[i];
+          const div = document.createElement('div');
+          div.className = `trace-step ${step.type}`;
+          div.innerText = step.text;
+          traceContainer.appendChild(div);
+          traceContainer.scrollTop = traceContainer.scrollHeight;
+          i++;
+        } else {
+          clearInterval(timer);
+          const topSpan = traceContainer.querySelector('.trace-top span:last-child');
+          if (topSpan) topSpan.innerText = '● COMPLETED (0.41s)';
+        }
+      }, 450);
+    });
+  </script>
+</body>
+</html>

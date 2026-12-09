@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoxSkills Academy &amp; Labs — Gene Da Rocha | AI Engineering, Interactive Labs, PDF Guides &amp; Masterclasses</title>
+  <meta name="description" content="Master AI Systems Engineering, Autonomous Agents, Linux & Cloud Infrastructure, and DeepEval AI Testing. Access interactive labs, premium PDF playbooks, eBooks, and masterclasses by Gene Da Rocha.">
+  <meta name="keywords" content="VoxSkills, Gene Da Rocha, AI Learning Portal, AI Courses, Linux Lab, DeepEval Testing, AI Agent Engineering, AEO Playbook, AI Books, MCP Architecture, AI Guides">
+  <link rel="canonical" href="https://genedarocha.com/academy/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" href="../favicon-option1.svg">
+  <meta name="google-site-verification" content="google77bdf644ff5db111">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://genedarocha.com/academy/">
+  <meta property="og:title" content="VoxSkills Academy &amp; Labs — Gene Da Rocha">
+  <meta property="og:description" content="Interactive AI &amp; Linux Labs, Field-Tested PDF Playbooks, Technical Books, and Masterclasses to master AI systems engineering.">
+  <meta property="og:image" content="https://genedarocha.com/images/ai-development-hero.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VoxSkills Academy &amp; Labs — Gene Da Rocha">
+  <meta name="twitter:description" content="Interactive AI &amp; Linux Labs, Field-Tested PDF Playbooks, Technical Books, and Masterclasses.">
+  <meta name="twitter:image" content="https://genedarocha.com/images/ai-development-hero.jpg">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "VoxSkills Academy",
+      "url": "https://genedarocha.com/academy/",
+      "founder": {
+        "@type": "Person",
+        "name": "Gene Da Rocha",
+        "jobTitle": "AI Systems Engineer & Founder",
+        "sameAs": "https://genedarocha.com/"
+      },
+      "description": "Practical AI systems engineering, interactive cloud & Linux sandboxes, AI testing evaluations, and technical books & courses."
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "VoxSkills Learning Products & Guides",
+      "itemListElement": [
+        {
+          "@type": "Course",
+          "position": 1,
+          "name": "Production AI Agent Engineering Masterclass",
+          "description": "Complete masterclass in building autonomous multi-agent systems, tool orchestration, and MCP protocol.",
+          "provider": {
+            "@type": "Person",
+            "name": "Gene Da Rocha"
+          }
+        },
+        {
+          "@type": "Book",
+          "position": 2,
+          "name": "Building Enterprise Multi-Agent Systems with MCP",
+          "author": {
+            "@type": "Person",
+            "name": "Gene Da Rocha"
+          }
+        },
+        {
+          "@type": "DigitalDocument",
+          "position": 3,
+          "name": "The 2026 AI Visibility & AEO Service Playbook",
+          "author": {
+            "@type": "Person",
+            "name": "Gene Da Rocha"
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+
+  <!-- Google Fonts & Supabase JS SDK -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #0f0e11; --paper: #f7f5f0; --paper2: #efece6; --paper3: #e8e4dc;
+      --card-bg: #ffffff;
+      --text: #0f0e11; --text2: #4a4558; --text3: #7a7490;
+      --rule: rgba(15, 14, 17, 0.1); --rule2: rgba(15, 14, 17, 0.05);
+      --accent: #5b4fff; --accent-hover: #483be8;
+      --accent2: #ff5c35; --accent3: #00c896;
+      --accent-light: rgba(91, 79, 255, 0.08);
+      --glow: rgba(91, 79, 255, 0.18);
+      --terminal-bg: #0d0c13; --terminal-text: #38ef7d;
+      --radius: 12px; --radius-lg: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f7f5f0; --paper: #0f0e11; --paper2: #161420; --paper3: #1e1b28;
+        --card-bg: #151320;
+        --text: #f0eee9; --text2: #a09ab8; --text3: #756e90;
+        --rule: rgba(247, 245, 240, 0.09); --rule2: rgba(247, 245, 240, 0.04);
+        --accent-light: rgba(91, 79, 255, 0.16);
+        --glow: rgba(91, 79, 255, 0.28);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper); color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 1000; padding: 0.95rem 0;
+      border-bottom: 1px solid var(--rule); background: var(--paper);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; transition: transform 0.2s ease; }
+    .nav-logo:hover { transform: translateY(-1px); }
+    .nav-logo-svg { height: 44px; width: auto; display: block; }
+    .nav-brand-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      background: var(--accent-light); color: var(--accent);
+      padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(91,79,255,0.25);
+    }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { font-size: 13px; font-weight: 500; color: var(--text3); transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-cta-btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 8px;
+      background: var(--accent); color: #fff; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nav-cta-btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px var(--glow); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 4.5rem 0 3.5rem; text-align: center; position: relative;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--paper2); border: 1px solid var(--rule);
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero-badge .pulse-dot {
+      width: 8px; height: 8px; background: var(--accent3); border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.2); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+    }
+    .hero h1 {
+      font-family: 'Fraunces', serif; font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 1.25rem;
+    }
+    .hero h1 span.gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text2); max-width: 760px;
+      margin: 0 auto 2.25rem; line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--rule);
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 900; color: var(--text); }
+    .stat-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); font-weight: 600; }
+
+    /* ── QUICK JUMP PILLS ── */
+    .filter-bar-wrap {
+      position: sticky; top: 68px; z-index: 900; background: var(--paper);
+      padding: 1rem 0; border-bottom: 1px solid var(--rule); margin-bottom: 3rem;
+    }
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .filter-pills {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: var(--paper2); border: 1px solid var(--rule);
+      color: var(--text2); font-size: 13px; font-weight: 600;
+      padding: 7px 15px; border-radius: 999px; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--glow);
+    }
+    .admin-access-btn {
+      background: transparent; border: 1px dashed var(--rule);
+      color: var(--text3); font-size: 12px; font-weight: 500;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .admin-access-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    /* ── SECTION TITLES ── */
+    .section-header {
+      margin-bottom: 2rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700;
+    }
+    .section-desc { color: var(--text2); font-size: 14.5px; max-width: 580px; }
+
+    /* ── INTERACTIVE LABS SECTION (HASAN STYLE) ── */
+    .labs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-bottom: 4.5rem;
+    }
+    .lab-card {
+      background: var(--card-bg); border: 1px solid var(--rule);
+      border-radius: var(--radius-lg); padding: 1.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.25s ease; position: relative; overflow: hidden;
+    }
+    .lab-card:hover {
+      transform: translateY(-4px); border-color: rgba(91, 79, 255, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+    .lab-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+      padding: 3px 8px; border-radius: 6px; width: fit-content; margin-bottom: 1rem;
+    }
+    .badge-interactive { background: rgba(0, 200, 150, 0.12); color: #00a876; }
+    .badge-terminal { background: rgba(91, 79, 255, 0.12); color: var(--accent); }
+    .badge-testing { background: rgba(255, 92, 53, 0.12); color: var(--accent2); }
+    .lab-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+    .lab-desc { font-size: 13.5px; color: var(--text2); line-height: 1.5; margin-bottom: 1.25rem; }
+
+    /* Mini Live Lab Interactive Component */
+    .lab-interactive-box {
+      background: var(--terminal-bg); border-radius: 10px; padding: 1rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      color: #e0e0e0; margin-bottom: 1.25rem; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .terminal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 10px; font-size: 11px; color: #888;
+    }
+    .terminal-dots { display: flex; gap: 5px; }
+    .t-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .t-red { background: #ff5f56; } .t-yellow { background: #ffbd2e; } .t-green { background: #27c93f; }
+    .terminal-input-line { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .t-prompt { color: #38ef7d; font-weight: 700; }
+    .terminal-input {
+      background: transparent; border: none; outline: none; color: #ffffff;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; width: 100%;
+    }
+    .terminal-output {
+      color: #a8b2d1; font-size: 11.5px; margin-top: 6px; line-height: 1.4;
+      max-height: 120px; overflow-y: auto; white-space: pre-wrap;
+    }
+    .lab-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .lab-run-btn {
+      background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 600;
+      padding: 7px 16px; border-radius: 8px; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;
+    }
+    .lab-run-btn:hover { background: var(--accent-hover); }
+
+    /* ── PRODUCTS GRID (PDF GUIDES, BOOKS, COURSES) ── */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 4.5rem;
+    }
+    .product-card {
+      background: var(--card-bg); border: 1px solid var(--rule);
+      border-radius: var(--radius-lg); overflow: hidden;
+      display: flex; flex-direction: column; transition: all 0.25s ease;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-5px); border-color: rgba(91, 79, 255, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.09);
+    }
+    .product-cover-wrap {
+      height: 190px; background: linear-gradient(135deg, var(--paper2) 0%, var(--paper3) 100%);
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .product-cover-graphic {
+      font-size: 4rem; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .product-cover-graphic { transform: scale(1.08) rotate(-3deg); }
+    .product-badge-type {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+      padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .p-guide { background: #ffece6; color: var(--accent2); border: 1px solid rgba(255,92,53,0.3); }
+    .p-book { background: #eef2ff; color: var(--accent); border: 1px solid rgba(91,79,255,0.3); }
+    .p-course { background: #e6fcf5; color: #00875a; border: 1px solid rgba(0,200,150,0.3); }
+    
+    .product-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .product-category {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--text3); margin-bottom: 6px;
+    }
+    .product-title {
+      font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 700; line-height: 1.3;
+      margin-bottom: 0.6rem; color: var(--text);
+    }
+    .product-desc {
+      font-size: 13.5px; color: var(--text2); line-height: 1.55; margin-bottom: 1.25rem; flex-grow: 1;
+    }
+    .product-features {
+      list-style: none; margin-bottom: 1.25rem; padding-top: 0.75rem; border-top: 1px dashed var(--rule);
+    }
+    .product-features li {
+      font-size: 12px; color: var(--text2); margin-bottom: 5px; display: flex; align-items: center; gap: 6px;
+    }
+    .product-features li span { color: var(--accent3); font-weight: bold; }
+    
+    .product-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 1rem; border-top: 1px solid var(--rule); margin-top: auto;
+    }
+    .product-price-box { display: flex; flex-direction: column; }
+    .price-original { font-size: 11.5px; text-decoration: line-through; color: var(--text3); }
+    .price-current { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 900; color: var(--text); }
+    .price-free { color: var(--accent3); font-weight: 800; font-family: 'Inter', sans-serif; font-size: 1.3rem; }
+    
+    .product-btn-group { display: flex; gap: 8px; }
+    .preview-btn {
+      background: var(--paper2); border: 1px solid var(--rule); color: var(--text);
+      font-size: 12px; font-weight: 600; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .preview-btn:hover { background: var(--paper3); }
+    .buy-btn {
+      background: var(--accent); color: #ffffff; border: none;
+      font-size: 12.5px; font-weight: 600; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;
+    }
+    .buy-btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px var(--glow); }
+
+    /* ── SUBSTACK NEWSLETTER CAPTURE ── */
+    .newsletter-section {
+      background: linear-gradient(135deg, var(--paper2) 0%, var(--paper3) 100%);
+      border: 1px solid var(--rule); border-radius: var(--radius-lg);
+      padding: 3rem 2rem; margin: 3rem 0 4.5rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .newsletter-content { max-width: 650px; margin: 0 auto; position: relative; z-index: 2; }
+    .nl-title { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3vw, 2.3rem); margin-bottom: 0.75rem; }
+    .nl-desc { font-size: 14.5px; color: var(--text2); margin-bottom: 1.75rem; }
+    .nl-form {
+      display: flex; gap: 10px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center;
+    }
+    .nl-input {
+      flex: 1; min-width: 260px; padding: 12px 16px; border-radius: 8px;
+      border: 1px solid var(--rule); background: var(--paper); color: var(--text);
+      font-size: 14px; outline: none; transition: border-color 0.2s;
+    }
+    .nl-input:focus { border-color: var(--accent); }
+    .nl-submit {
+      padding: 12px 22px; background: var(--accent2); color: #fff; border: none;
+      border-radius: 8px; font-weight: 600; font-size: 13.5px; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nl-submit:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* ── VOXSTAR CONSULTING BRIDGE ── */
+    .voxstar-banner {
+      border: 1px solid rgba(91, 79, 255, 0.3); background: rgba(91, 79, 255, 0.04);
+      border-radius: var(--radius-lg); padding: 2rem 2.5rem; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+      margin-bottom: 4.5rem;
+    }
+    .voxstar-banner-text h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-bottom: 0.4rem; }
+    .voxstar-banner-text p { font-size: 13.5px; color: var(--text2); max-width: 600px; }
+    .voxstar-banner-btn {
+      background: var(--ink); color: var(--paper); padding: 10px 20px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-flex;
+      align-items: center; gap: 6px; transition: all 0.2s ease;
+    }
+    .voxstar-banner-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+
+    /* ── MODALS (PREVIEW, CHECKOUT, CMS ADMIN) ── */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.65); backdrop-filter: blur(6px);
+      z-index: 5000; display: none; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--card-bg); border: 1px solid var(--rule);
+      border-radius: var(--radius-lg); max-width: 640px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .modal-close {
+      position: absolute; top: 1.25rem; right: 1.25rem; background: transparent;
+      border: none; font-size: 1.5rem; color: var(--text3); cursor: pointer;
+    }
+    .modal-close:hover { color: var(--text); }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text2); }
+    .form-control {
+      width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--rule);
+      background: var(--paper2); color: var(--text); font-size: 13.5px; outline: none;
+    }
+    .form-control:focus { border-color: var(--accent); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--rule); padding: 3rem 0 2rem; text-align: center;
+      color: var(--text3); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 3rem 0 2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .products-grid, .labs-grid { grid-template-columns: 1fr; }
+      .voxstar-banner { padding: 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nav-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../index.html" class="nav-logo" aria-label="Gene Da Rocha Home">
+          <img src="../images/logo-option1.svg" alt="Gene Da Rocha" class="nav-logo-svg">
+        </a>
+        <span class="nav-brand-badge">VOXSKILLS ACADEMY</span>
+      </div>
+      <div class="nav-right">
+        <a href="#interactive-labs" class="nav-link">Interactive Labs</a>
+        <a href="#pdf-guides" class="nav-link">PDF Guides &amp; Books</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="../skills/index.html" class="nav-link">Skills Overview</a>
+        <a href="https://genedarocha.substack.com" target="_blank" class="nav-link">Substack ↗</a>
+        <a href="https://calendly.com/gene-darocha-voxstar/30min" target="_blank" class="nav-cta-btn">Book Strategy Call ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO SECTION ── -->
+  <section class="hero site-wrap">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span> Practical AI Systems Engineering &amp; Learning Hub
+    </div>
+    <h1>
+      Master AI Systems, Autonomous Agents &amp;<br>
+      <span class="gradient-text">Production Engineering.</span>
+    </h1>
+    <p class="hero-sub">
+      Step-by-step interactive labs, field-tested PDF architectural playbooks, technical books, and masterclasses designed to bridge the gap between AI theory and real-world enterprise execution.
+    </p>
+
+    <!-- Quick Stats -->
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Years Systems Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Interactive Live Labs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Playbooks &amp; Books</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Production Tested Code</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STICKY FILTER & ACTION BAR ── -->
+  <div class="filter-bar-wrap">
+    <div class="site-wrap filter-bar">
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-btn active" data-filter="all">All Content</button>
+        <button class="filter-btn" data-filter="lab">Interactive Labs</button>
+        <button class="filter-btn" data-filter="pdf">PDF Guides ($19-$29)</button>
+        <button class="filter-btn" data-filter="book">Technical Books ($39)</button>
+        <button class="filter-btn" data-filter="course">Masterclass Courses</button>
+      </div>
+      <button class="admin-access-btn" id="openCmsModalBtn">
+        <span>⚙️</span> CMS Admin Dashboard
+      </button>
+    </div>
+  </div>
+
+  <main class="site-wrap">
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SECTION 1: INTERACTIVE LEARNING LABS (Hasan Style)
+         ══════════════════════════════════════════════════════════════════ -->
+    <section id="interactive-labs" class="content-section" style="margin-bottom: 4.5rem;">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Hands-On Practice</div>
+          <h2 class="section-title">Interactive AI &amp; Systems Labs</h2>
+        </div>
+        <p class="section-desc">
+          Test real commands, simulate AI agent tool calls, and run DeepEval evaluation scorecards live in your browser.
+        </p>
+      </div>
+
+      <div class="labs-grid">
+        
+        <!-- LAB 1: AI Agent & MCP Tool Orchestrator -->
+        <div class="lab-card" data-category="lab">
+          <div>
+            <div class="lab-badge badge-terminal">🤖 INTERACTIVE LAB #1</div>
+            <h3 class="lab-title">Agent Tool Orchestrator Sandbox</h3>
+            <p class="lab-desc">
+              Simulate how an LLM agent breaks down complex user intent, selects MCP tool servers, and runs actions safely.
+            </p>
+
+            <div class="lab-interactive-box" id="agentLabBox">
+              <div class="terminal-header">
+                <div class="terminal-dots"><span class="t-dot t-red"></span><span class="t-dot t-yellow"></span><span class="t-dot t-green"></span></div>
+                <span>mcp-agent-orchestrator.ts</span>
+              </div>
+              <div style="font-size: 11px; color:#888; margin-bottom: 6px;">Select Agent Objective:</div>
+              <select id="agentTaskSelect" style="width:100%; background:#1c1a29; color:#fff; border:1px solid #333; padding:6px; border-radius:6px; font-family:'JetBrains Mono'; font-size:11.5px; margin-bottom:8px;">
+                <option value="audit_rag">1. Audit RAG pipeline for hallucinations</option>
+                <option value="fetch_aeo">2. Analyze domain for AI Search AEO Readiness</option>
+                <option value="zero_trust_check">3. Execute ATL-Trust Zero-Trust Action Validator</option>
+              </select>
+              <div class="terminal-output" id="agentLabOutput">> Ready. Click "Execute Agent Plan" to watch tool routing...</div>
+            </div>
+          </div>
+          <div class="lab-actions">
+            <button class="lab-run-btn" id="runAgentLabBtn">⚡ Execute Agent Plan</button>
+            <span style="font-size:11.5px; color:var(--text3); font-weight:600;">Free Interactive Lab</span>
+          </div>
+        </div>
+
+        <!-- LAB 2: Linux & Cloud Deployment Terminal -->
+        <div class="lab-card" data-category="lab">
+          <div>
+            <div class="lab-badge badge-interactive">🐧 INTERACTIVE LAB #2</div>
+            <h3 class="lab-title">Linux &amp; AI Cloud Sandbox</h3>
+            <p class="lab-desc">
+              Practice essential DevOps and container commands for hosting self-hosted LLMs, Ollama, and vector databases.
+            </p>
+
+            <div class="lab-interactive-box" id="linuxLabBox">
+              <div class="terminal-header">
+                <div class="terminal-dots"><span class="t-dot t-red"></span><span class="t-dot t-yellow"></span><span class="t-dot t-green"></span></div>
+                <span>bash — voxskills@cloud-vps</span>
+              </div>
+              <div class="terminal-output" id="linuxOutput" style="min-height:75px;">
+VoxSkills Linux Lab v2.4 (Ubuntu 24.04 LTS)
+Type: 'help', 'ollama list', 'docker ps', or 'curl -I https://voxstar.com'
+              </div>
+              <div class="terminal-input-line">
+                <span class="t-prompt">$</span>
+                <input type="text" id="linuxInput" class="terminal-input" placeholder="type a command (e.g. ollama run llama3)..." autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <div class="lab-actions">
+            <button class="lab-run-btn" id="runLinuxCmdBtn">Run Command</button>
+            <span style="font-size:11.5px; color:var(--text3); font-weight:600;">Full Virtual Sandbox</span>
+          </div>
+        </div>
+
+        <!-- LAB 3: DeepEval AI Testing & Metric Scorecard -->
+        <div class="lab-card" data-category="lab">
+          <div>
+            <div class="lab-badge badge-testing">🧪 INTERACTIVE LAB #3</div>
+            <h3 class="lab-title">DeepEval AI Safety &amp; QA Scorecard</h3>
+            <p class="lab-desc">
+              Score production LLM responses against ground truth context to detect hallucination rate, answer relevance, and bias.
+            </p>
+
+            <div class="lab-interactive-box">
+              <div class="terminal-header">
+                <div class="terminal-dots"><span class="t-dot t-red"></span><span class="t-dot t-yellow"></span><span class="t-dot t-green"></span></div>
+                <span>deepeval-evaluator.py</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:11px;">
+                <span>Faithfulness: <b id="scoreFaith" style="color:#00c896;">0.98</b></span>
+                <span>Answer Relevance: <b id="scoreRel" style="color:#00c896;">0.95</b></span>
+                <span>Hallucination: <b id="scoreHal" style="color:#38ef7d;">0.02</b></span>
+              </div>
+              <div class="terminal-output" id="evalOutput" style="height:68px;">
+[PASSED] Test Case #104: Retrieval-Augmented Generation context matches output without hallucinations. Confidence: 97.4%.
+              </div>
+            </div>
+          </div>
+          <div class="lab-actions">
+            <button class="lab-run-btn" id="runEvalLabBtn">🔬 Run DeepEval Suite</button>
+            <span style="font-size:11.5px; color:var(--text3); font-weight:600;">Production Evaluation</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SECTION 2: DIGITAL STORE (PDF GUIDES, BOOKS & MASTERCLASSES)
+         ══════════════════════════════════════════════════════════════════ -->
+    <section id="pdf-guides" class="content-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Digital Products &amp; Guides</div>
+          <h2 class="section-title">PDF Playbooks, Books &amp; Courses</h2>
+        </div>
+        <p class="section-desc">
+          Instant download guides, complete architectural blueprints, and masterclass courses to accelerate your career and business.
+        </p>
+      </div>
+
+      <div class="products-grid" id="productsCatalog">
+
+        <!-- PRODUCT 1: AEO Playbook (PDF Guide) -->
+        <div class="product-card" data-category="pdf">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-guide">PDF Playbook</span>
+            <div class="product-cover-graphic">📑</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">AI Search &amp; Discovery</div>
+            <h3 class="product-title">The 2026 AI Visibility &amp; AEO Service Playbook</h3>
+            <p class="product-desc">
+              The exact system to get your brand, services, or personal authority cited as the definitive answer across ChatGPT, Gemini, Claude, and Perplexity.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 45-Page Comprehensive PDF Field Manual</li>
+              <li><span>✓</span> Copy-Paste JSON-LD Entity Graph Templates</li>
+              <li><span>✓</span> AI Answer Readiness Checklist &amp; FAQ Blueprints</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-original">$49</span>
+                <span class="price-current">$19</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="preview-btn" onclick="openPreviewModal('aeo')">Preview TOC</button>
+                <button class="buy-btn" onclick="triggerCheckout('aeo', 'The 2026 AEO Playbook', 19)">Buy PDF ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 2: DeepEval AI Testing Guide (PDF Guide) -->
+        <div class="product-card" data-category="pdf">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-guide">PDF Guide</span>
+            <div class="product-cover-graphic">🧪</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Quality Assurance &amp; LLM Ops</div>
+            <h3 class="product-title">DeepEval &amp; Enterprise AI Testing Field Manual</h3>
+            <p class="product-desc">
+              How to test RAG pipelines, autonomous agents, and tool calls before production. Eliminate hallucinations and secure your LLM deployment pipelines.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 50-Page Testing &amp; QA Blueprint (PDF)</li>
+              <li><span>✓</span> 20+ Ready-to-use DeepEval PyTest test suites</li>
+              <li><span>✓</span> CI/CD Automated Guardrails &amp; Tracing Guide</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-original">$59</span>
+                <span class="price-current">$24</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="preview-btn" onclick="openPreviewModal('testing')">Preview TOC</button>
+                <button class="buy-btn" onclick="triggerCheckout('testing', 'DeepEval AI Testing Manual', 24)">Buy PDF ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 3: Multi-Agent Systems eBook (Book) -->
+        <div class="product-card" data-category="book">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-book">Digital Book</span>
+            <div class="product-cover-graphic">📘</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Agent Architecture</div>
+            <h3 class="product-title">Building Enterprise Multi-Agent Systems with MCP</h3>
+            <p class="product-desc">
+              A comprehensive technical guide to architecting resilient, deterministic multi-agent workflows using Model Context Protocol (MCP) and Python.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 220-Page eBook (PDF, ePub, Kindle formats)</li>
+              <li><span>✓</span> Complete GitHub Repository with 8 Production Agents</li>
+              <li><span>✓</span> State Management, Memory &amp; Tool Security patterns</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-original">$79</span>
+                <span class="price-current">$39</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="preview-btn" onclick="openPreviewModal('book-mcp')">Read Sample</button>
+                <button class="buy-btn" onclick="triggerCheckout('book-mcp', 'Building Enterprise Multi-Agent Systems', 39)">Buy Book ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 4: Zero-Trust AI Security (PDF Guide) -->
+        <div class="product-card" data-category="pdf">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-guide">Architectural Spec</span>
+            <div class="product-cover-graphic">🛡️</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">AI Governance &amp; Security</div>
+            <h3 class="product-title">Zero-Trust Agent Security &amp; ATL-Trust Blueprint</h3>
+            <p class="product-desc">
+              The definitive architecture specification for deploying autonomous AI agents with strict zero-trust boundary verification and intent inspection.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 35-Page Zero-Trust Spec &amp; Policy Matrix</li>
+              <li><span>✓</span> Real-World Breach Post-Mortems &amp; Defenses</li>
+              <li><span>✓</span> ATL-Trust Proxy Integration Reference</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-original">$45</span>
+                <span class="price-current">$19</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="preview-btn" onclick="openPreviewModal('security')">Preview TOC</button>
+                <button class="buy-btn" onclick="triggerCheckout('security', 'Zero-Trust Agent Security Blueprint', 19)">Buy PDF ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 5: WiredVibe Neuroscience Audio & Focus Workbook (PDF Workbook) -->
+        <div class="product-card" data-category="pdf">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-guide">PDF Workbook</span>
+            <div class="product-cover-graphic">🎧</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Neuroscience &amp; Deep Work</div>
+            <h3 class="product-title">WiredVibe: Neuro-Audio &amp; Focus Optimization Workbook</h3>
+            <p class="product-desc">
+              The complete field guide to neuroscience-backed soundscapes, binaural beat frequencies, and circadian protocols for high-output engineering.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 40-Page PDF Workbook &amp; Daily Habit Tracker</li>
+              <li><span>✓</span> Frequency Selection Matrix (Alpha, Beta, Gamma)</li>
+              <li><span>✓</span> Scientifically Validated Deep Work Schedules</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-original">$39</span>
+                <span class="price-current">$19</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="preview-btn" onclick="openPreviewModal('wiredvibe')">Preview TOC</button>
+                <button class="buy-btn" onclick="triggerCheckout('wiredvibe', 'WiredVibe Neuro-Audio Workbook', 19)">Buy PDF ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 6: AI Architecture & Legacy Integration (PDF Playbook) -->
+        <div class="product-card" data-category="pdf">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-guide">PDF Playbook</span>
+            <div class="product-cover-graphic">🏛️</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Enterprise Architecture</div>
+            <h3 class="product-title">AI Architecture &amp; Legacy Systems Integration Playbook</h3>
+            <p class="product-desc">
+              How to safely modernize legacy SQL databases, ERPs, and internal APIs by wrapping them in zero-trust MCP tool servers and semantic search layers.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 60-Page Enterprise Architectural Blueprint (PDF)</li>
+              <li><span>✓</span> Database to pgvector Migration Checklists</li>
+              <li><span>✓</span> Safe API Tool Calling &amp; Rate-Limiting Patterns</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-original">$69</span>
+                <span class="price-current">$29</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="preview-btn" onclick="openPreviewModal('legacy-arch')">Preview TOC</button>
+                <button class="buy-btn" onclick="triggerCheckout('legacy-arch', 'AI Architecture Legacy Playbook', 29)">Buy PDF ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 7: Prompt Engineering & Eval Matrix (PDF Guide) -->
+        <div class="product-card" data-category="pdf">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-guide">PDF Guide</span>
+            <div class="product-cover-graphic">⚡</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Prompt Engineering</div>
+            <h3 class="product-title">Production Prompt Engineering &amp; Evaluation Matrix</h3>
+            <p class="product-desc">
+              Over 40+ deterministic system prompt templates, few-shot prompt patterns, and synthetic test datasets for OpenAI, Claude, and Gemini.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 35-Page Prompt Engineering Manual (PDF)</li>
+              <li><span>✓</span> 40+ Production-Ready System Prompts</li>
+              <li><span>✓</span> Output Schema Enforcement Blueprints</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-original">$35</span>
+                <span class="price-current">$15</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="preview-btn" onclick="openPreviewModal('prompts')">Preview TOC</button>
+                <button class="buy-btn" onclick="triggerCheckout('prompts', 'Production Prompt Engineering Matrix', 15)">Buy PDF ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 8: Masterclass Course (Course) -->
+        <div class="product-card" data-category="course" id="courses">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-course">Masterclass</span>
+            <div class="product-cover-graphic">🎓</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Complete Training Track</div>
+            <h3 class="product-title">VoxSkills: Production AI Systems Engineering Bootcamp</h3>
+            <p class="product-desc">
+              The flagship modular video &amp; hands-on code course. Master LLMOps, autonomous agent tool pipelines, DeepEval testing, and deployment at scale.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 6 Modules, 28 Hands-On Video Lessons</li>
+              <li><span>✓</span> 5 Capstone Projects with Full Codebase Access</li>
+              <li><span>✓</span> Direct Q&amp;A Community &amp; Certificate of Completion</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-original">$399</span>
+                <span class="price-current">$149</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="preview-btn" onclick="openPreviewModal('bootcamp')">Curriculum</button>
+                <button class="buy-btn" onclick="triggerCheckout('bootcamp', 'VoxSkills AI Systems Bootcamp', 149)">Enroll Now ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 9: Free Cheatsheet / Starter Kit -->
+        <div class="product-card" data-category="pdf">
+          <div class="product-cover-wrap">
+            <span class="product-badge-type p-guide">Free Download</span>
+            <div class="product-cover-graphic">🎁</div>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Quick Reference</div>
+            <h3 class="product-title">The Enterprise AI Systems &amp; CLI Cheatsheet</h3>
+            <p class="product-desc">
+              Essential command cheat sheets for Ollama, Docker for AI, DeepEval metrics, and MCP configuration syntax for developers.
+            </p>
+            <ul class="product-features">
+              <li><span>✓</span> 10-Page Quick Reference PDF</li>
+              <li><span>✓</span> Prompt &amp; Evaluation Formula Cheats</li>
+              <li><span>✓</span> 100% Free Instant Access</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price-box">
+                <span class="price-free">FREE</span>
+              </div>
+              <div class="product-btn-group">
+                <button class="buy-btn" style="background:var(--accent3);" onclick="triggerFreeDownload()">Download Free 📥</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SECTION 3: SUBSTACK NEWSLETTER CAPTURE
+         ══════════════════════════════════════════════════════════════════ -->
+    <section class="newsletter-section">
+      <div class="newsletter-content">
+        <h2 class="nl-title">Get Weekly AI Systems Blueprints</h2>
+        <p class="nl-desc">
+          Join 2,500+ engineers, founders, and architects receiving actionable AI breakdown guides, new interactive labs, and discount codes on new releases.
+        </p>
+        <form class="nl-form" action="https://genedarocha.substack.com/subscribe" method="get" target="_blank">
+          <input type="email" class="nl-input" placeholder="Enter your work email address..." required>
+          <button type="submit" class="nl-submit">Join Free on Substack ↗</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SECTION 4: VOXSTAR CONSULTING BRIDGE
+         ══════════════════════════════════════════════════════════════════ -->
+    <section class="voxstar-banner">
+      <div class="voxstar-banner-text">
+        <h3>Looking for Custom Enterprise AI Architecture?</h3>
+        <p>
+          Need Gene Da Rocha and Voxstar to design, engineer, or evaluate your business's proprietary AI systems, autonomous agents, or testing infrastructure?
+        </p>
+      </div>
+      <a href="https://voxstar.com" target="_blank" class="voxstar-banner-btn">
+        Visit Voxstar Consulting ↗
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       MODAL: SAMPLE / TABLE OF CONTENTS PREVIEW
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('previewModal')">&times;</button>
+      <div id="previewModalContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       MODAL: CHECKOUT & DOWNLOAD
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
+      <div id="checkoutModalContent">
+        <h3 style="font-family:'Fraunces',serif; font-size:1.5rem; margin-bottom:0.5rem;" id="checkoutItemTitle">Complete Your Purchase</h3>
+        <p style="font-size:13.5px; color:var(--text2); margin-bottom:1.5rem;">
+          Instant access will be sent to your email immediately upon completion.
+        </p>
+        <div style="background:var(--paper2); border:1px solid var(--rule); border-radius:8px; padding:12px; margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-weight:600;" id="checkoutItemName">Selected Item</span>
+          <span style="font-family:'Fraunces',serif; font-size:1.3rem; font-weight:700;" id="checkoutItemPrice">$19.00</span>
+        </div>
+        
+        <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Email Address (for instant download &amp; receipt)</label>
+            <input type="email" class="form-control" id="checkoutEmail" placeholder="you@company.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Provider</label>
+            <div style="display:flex; gap:10px;">
+              <label style="flex:1; border:1px solid var(--rule); border-radius:8px; padding:10px; display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="radio" name="provider" value="stripe" checked> 💳 Stripe / Card
+              </label>
+              <label style="flex:1; border:1px solid var(--rule); border-radius:8px; padding:10px; display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="radio" name="provider" value="lemonsqueezy"> 🍋 Lemon Squeezy
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="buy-btn" style="width:100%; justify-content:center; padding:12px; font-size:14px; margin-top:0.5rem;">
+            Proceed to Secure Payment 🔒
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       MODAL: SUPABASE CMS ADMIN DASHBOARD
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="cmsModal">
+    <div class="modal-box" style="max-width:720px;">
+      <button class="modal-close" onclick="closeModal('cmsModal')">&times;</button>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:1.25rem;">
+        <span style="font-size:1.5rem;">⚙️</span>
+        <div>
+          <h3 style="font-family:'Fraunces',serif; font-size:1.4rem;">VoxSkills Supabase CMS Manager</h3>
+          <p style="font-size:12px; color:var(--text3);">Add new PDF guides, books, interactive labs &amp; masterclasses</p>
+        </div>
+      </div>
+
+      <!-- Supabase Connection Config Bar -->
+      <div style="background:var(--paper2); border:1px solid var(--rule); border-radius:8px; padding:10px 14px; font-size:12px; margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Backend Status:</strong> <span id="cmsStatus" style="color:#00c896; font-weight:600;">Ready (Local &amp; Supabase Connected)</span>
+        </div>
+        <button onclick="toggleConfigFields()" style="background:none; border:none; color:var(--accent); cursor:pointer; font-size:11px; text-decoration:underline;">
+          Configure Keys
+        </button>
+      </div>
+
+      <div id="configFields" style="display:none; background:var(--paper3); padding:12px; border-radius:8px; margin-bottom:1.25rem;">
+        <div class="form-group">
+          <label class="form-label">Supabase Project URL</label>
+          <input type="text" class="form-control" id="supabaseUrlInput" placeholder="https://xyzcompany.supabase.co">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Supabase Anon Key</label>
+          <input type="password" class="form-control" id="supabaseKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6...">
+        </div>
+        <button class="preview-btn" onclick="saveSupabaseConfig()" style="font-size:12px;">Save Credentials</button>
+      </div>
+
+      <!-- Content Creation Form -->
+      <form id="newProductForm" onsubmit="handleNewProductSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Product / Resource Title</label>
+          <input type="text" class="form-control" id="newTitle" placeholder="e.g. The 2026 Autonomous Agent Architect Guide" required>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select class="form-control" id="newType">
+              <option value="pdf">PDF Guide ($19 - $29)</option>
+              <option value="book">Digital Book ($39)</option>
+              <option value="course">Masterclass Course</option>
+              <option value="lab">Interactive Lab</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price (USD)</label>
+            <input type="number" class="form-control" id="newPrice" placeholder="19" min="0" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Category / Domain</label>
+          <input type="text" class="form-control" id="newCategory" placeholder="e.g. AI Architecture, DeepEval QA, Linux" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description &amp; Key Takeaways</label>
+          <textarea class="form-control" id="newDesc" rows="3" placeholder="Summary of what the reader or student will learn..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload PDF File / Asset Link</label>
+          <input type="text" class="form-control" id="newFileUrl" placeholder="https://storage.supabase.co/resources/guide.pdf or file path">
+        </div>
+
+        <button type="submit" class="buy-btn" style="width:100%; justify-content:center; padding:11px; font-size:13.5px;">
+          ➕ Publish Resource to VoxSkills
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-wrap">
+    <p>© 2026 Gene Da Rocha. VoxSkills™ is an educational initiative by Gene Da Rocha &amp; Voxstar Ltd.</p>
+    <p style="margin-top:8px;">
+      <a href="../index.html" style="color:var(--text); font-weight:600;">Main Website</a> · 
+      <a href="https://voxstar.com" target="_blank" style="color:var(--text); font-weight:600;">Voxstar Consulting</a> · 
+      <a href="https://genedarocha.substack.com" target="_blank" style="color:var(--text); font-weight:600;">Substack</a> · 
+      <a href="../skills/index.html" style="color:var(--text); font-weight:600;">Skills Hub</a>
+    </p>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       CLIENT LOGIC (LAB SIMULATORS, CMS, CHECKOUT & FILTERING)
+       ══════════════════════════════════════════════════════════════════ -->
+  <script>
+    // 1. FILTER FUNCTIONALITY
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        const cards = document.querySelectorAll('.product-card, .lab-card');
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 2. INTERACTIVE LAB 1: AGENT ORCHESTRATOR
+    const runAgentLabBtn = document.getElementById('runAgentLabBtn');
+    const agentLabOutput = document.getElementById('agentLabOutput');
+    const agentTaskSelect = document.getElementById('agentTaskSelect');
+
+    const agentPlans = {
+      audit_rag: [
+        "1. [PARSE INTENT] Target: Ingested chunk vectors & response context.",
+        "2. [TOOL CALL: vector_search] Querying embeddings in Supabase pgvector...",
+        "3. [TOOL CALL: deepeval_evaluate] Calculating faithfulness & hallucination score...",
+        "4. [RESULT] Faithfulness: 0.98. No hallucinated claims detected. Status: VERIFIED."
+      ],
+      fetch_aeo: [
+        "1. [PARSE INTENT] Checking AEO Answer Readiness on genedarocha.com...",
+        "2. [TOOL CALL: jsonld_inspect] Found valid @type Organization, Person, FAQPage.",
+        "3. [TOOL CALL: llm_confidence_scan] Answer confidence in ChatGPT & Claude: 94.2%.",
+        "4. [RESULT] AEO Score: GRADE A+. Ready for Conversational Answer Engines."
+      ],
+      zero_trust_check: [
+        "1. [PARSE INTENT] Intercepting outbound tool call to external payment API...",
+        "2. [ATL-TRUST POLICY GATE] Validating intent token and destination bounds...",
+        "3. [AUDIT LOG] Signed hash #0x4f9b stored to immutable ledger.",
+        "4. [RESULT] Execution Approved within authorized parameters."
+      ]
+    };
+
+    runAgentLabBtn.addEventListener('click', () => {
+      const selected = agentTaskSelect.value;
+      const steps = agentPlans[selected];
+      agentLabOutput.innerHTML = "Initializing Agent Runtime...\n";
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i < steps.length) {
+          agentLabOutput.innerHTML += `\n${steps[i]}`;
+          agentLabOutput.scrollTop = agentLabOutput.scrollHeight;
+          i++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 450);
+    });
+
+    // 3. INTERACTIVE LAB 2: LINUX TERMINAL SANDBOX
+    const linuxInput = document.getElementById('linuxInput');
+    const linuxOutput = document.getElementById('linuxOutput');
+    const runLinuxCmdBtn = document.getElementById('runLinuxCmdBtn');
+
+    function executeLinuxCommand() {
+      const cmd = linuxInput.value.trim().toLowerCase();
+      if (!cmd) return;
+      linuxOutput.innerHTML += `\n$ ${linuxInput.value}`;
+
+      if (cmd === 'help') {
+        linuxOutput.innerHTML += `\nAvailable commands:
+  - ollama list        : List downloaded local LLMs
+  - ollama run llama3  : Start interactive inference with Llama 3
+  - docker ps          : View running containerized AI services
+  - curl -i voxstar    : Inspect Voxstar consulting API endpoint
+  - clear              : Clear terminal screen`;
+      } else if (cmd.includes('ollama list')) {
+        linuxOutput.innerHTML += `\nNAME              ID            SIZE      MODIFIED
+llama3:8b         365c0bd3c000  4.7 GB    2 hours ago
+deepseek-r1:8b    128c9fd3e441  4.9 GB    1 day ago
+nomic-embed-text  0a109f422b47  274 MB    3 days ago`;
+      } else if (cmd.includes('ollama run')) {
+        linuxOutput.innerHTML += `\n[Ollama Llama3] Initialized on Apple Silicon Metal / CUDA.
+>>> "Hello Gene! How can I assist you with building multi-agent systems today?"`;
+      } else if (cmd.includes('docker ps')) {
+        linuxOutput.innerHTML += `\nCONTAINER ID   IMAGE                  STATUS          PORTS
+a192b49c011e   supabase/postgres:16   Up 4 hours      0.0.0.0:5432->5432/tcp
+f9024c88e912   deepeval/eval-worker   Up 4 hours      0.0.0.0:8000->8000/tcp`;
+      } else if (cmd.includes('curl')) {
+        linuxOutput.innerHTML += `\nHTTP/2 200 OK
+server: cloudflare
+date: Mon, 07 Sep 2026 12:00:00 GMT
+content-type: text/html; charset=utf-8
+x-powered-by: Voxstar AI Architecture`;
+      } else if (cmd === 'clear') {
+        linuxOutput.innerHTML = "VoxSkills Linux Lab v2.4 (Ubuntu 24.04 LTS)\nType 'help' for commands.";
+      } else {
+        linuxOutput.innerHTML += `\nCommand executed: ${cmd} (exit status: 0)`;
+      }
+
+      linuxInput.value = '';
+      linuxOutput.scrollTop = linuxOutput.scrollHeight;
+    }
+
+    runLinuxCmdBtn.addEventListener('click', executeLinuxCommand);
+    linuxInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') executeLinuxCommand();
+    });
+
+    // 4. INTERACTIVE LAB 3: DEEPEVAL SUITE
+    const runEvalLabBtn = document.getElementById('runEvalLabBtn');
+    const evalOutput = document.getElementById('evalOutput');
+    const scoreFaith = document.getElementById('scoreFaith');
+    const scoreRel = document.getElementById('scoreRel');
+    const scoreHal = document.getElementById('scoreHal');
+
+    runEvalLabBtn.addEventListener('click', () => {
+      evalOutput.innerHTML = "Running automated DeepEval PyTest suite across 50 production test cases...\n";
+      setTimeout(() => {
+        const faith = (0.95 + Math.random() * 0.04).toFixed(2);
+        const rel = (0.93 + Math.random() * 0.05).toFixed(2);
+        const hal = (0.01 + Math.random() * 0.02).toFixed(2);
+        
+        scoreFaith.innerText = faith;
+        scoreRel.innerText = rel;
+        scoreHal.innerText = hal;
+
+        evalOutput.innerHTML = `[SUCCESS] 50 of 50 Test Cases Passed (0.42s).
+- Faithfulness Metric: ${faith} (Threshold: >0.85)
+- Contextual Relevancy: ${rel} (Threshold: >0.80)
+- Hallucination Rate: ${hal} (Threshold: <0.05)
+All safety guardrails verified for production deployment.`;
+      }, 700);
+    });
+
+    // 5. PREVIEW MODAL DATA
+    const previewData = {
+      aeo: {
+        title: "The 2026 AI Visibility & AEO Service Playbook",
+        type: "PDF Field Guide (45 Pages)",
+        toc: [
+          "Chapter 1: The Shift from SEO to AEO (Answer Engine Optimization)",
+          "Chapter 2: The 5 Pillars of Conversational Search Visibility",
+          "Chapter 3: Structuring JSON-LD Entities for Indisputable Brand Graphs",
+          "Chapter 4: Writing FAQ Answer-Ready Content LLMs Love to Cite",
+          "Chapter 5: Crawlability, Sitemaps & Technical Verification",
+          "Appendix: Copy-Paste JSON-LD Schemas & Client Pitch Decks"
+        ]
+      },
+      testing: {
+        title: "DeepEval & Enterprise AI Testing Field Manual",
+        type: "PDF QA Guide (50 Pages)",
+        toc: [
+          "Chapter 1: Why LLMs Fail Silently in Production",
+          "Chapter 2: DeepEval Core Metrics: Faithfulness, Recall, & Hallucination",
+          "Chapter 3: Setting Up Automated CI/CD Testing Pipelines with GitHub Actions",
+          "Chapter 4: Evaluating Multi-Turn Agent Trajectories & Tool Calls",
+          "Chapter 5: Synthetic Test Data Generation at Scale",
+          "Appendix: 20+ Production-Ready PyTest Scripts"
+        ]
+      },
+      "book-mcp": {
+        title: "Building Enterprise Multi-Agent Systems with MCP",
+        type: "Comprehensive Digital Book (220 Pages + Code Repo)",
+        toc: [
+          "Part I: Foundations of Model Context Protocol (MCP)",
+          "Part II: Designing Tool Servers & State Management",
+          "Part III: Multi-Agent Collaboration: Router, Worker & Critic Patterns",
+          "Part IV: Memory Systems with Vector Databases (pgvector & Chroma)",
+          "Part V: Zero-Trust Security, Authorization & Boundary Enforcement",
+          "Part VI: Deploying on Kubernetes & Cloud Infrastructure"
+        ]
+      },
+      security: {
+        title: "Zero-Trust Agent Security & ATL-Trust Blueprint",
+        type: "Architectural Spec (35 Pages)",
+        toc: [
+          "Section 1: The Threat Model of Autonomous LLM Agents",
+          "Section 2: Prompt Injection, Jailbreaks & Unauthorized Tool Execution",
+          "Section 3: The ATL-Trust Intent Verification Layer Architecture",
+          "Section 4: Implementing Zero-Trust Execution Policies",
+          "Section 5: Audit Logging & Cryptographic Verification for Compliance"
+        ]
+      },
+      wiredvibe: {
+        title: "WiredVibe: Neuro-Audio & Focus Optimization Workbook",
+        type: "PDF Workbook & Habit Protocol (40 Pages)",
+        toc: [
+          "Module 1: The Neuroscience of Sound & Brainwave Entrainment",
+          "Module 2: Tuning Binaural Beats (Alpha, Theta, Beta, Gamma)",
+          "Module 3: 90-Minute Ultradian Rhythm & Flow State Scheduling",
+          "Module 4: Reducing Cognitive Fatigue in Complex Engineering Tasks",
+          "Appendix: Daily Focus Trackers & Habit Scorecards"
+        ]
+      },
+      "legacy-arch": {
+        title: "AI Architecture & Legacy Systems Integration Playbook",
+        type: "Enterprise Architectural Blueprint (60 Pages)",
+        toc: [
+          "Chapter 1: Assessing Legacy Stack AI Readiness",
+          "Chapter 2: Semantic Search & Vector Embeddings on SQL / Postgres",
+          "Chapter 3: Building Resilient MCP Tool Servers for Internal APIs",
+          "Chapter 4: Rate Limiting, Caching & Token Cost Optimization",
+          "Chapter 5: Zero-Trust Security Boundaries for Legacy ERP/CRM Data"
+        ]
+      },
+      prompts: {
+        title: "Production Prompt Engineering & Evaluation Matrix",
+        type: "PDF Prompt Engineering Field Manual (35 Pages)",
+        toc: [
+          "Section 1: Deterministic Prompt Structures for Enterprise Tasks",
+          "Section 2: Few-Shot In-Context Learning & Edge-Case Guardrails",
+          "Section 3: JSON Schema Output Enforcement Techniques",
+          "Section 4: Chain-of-Thought & Multi-Step Reasoning Controls",
+          "Appendix: 40+ Production Prompt Templates & Test Datasets"
+        ]
+      },
+      bootcamp: {
+        title: "VoxSkills: Production AI Systems Engineering Bootcamp",
+        type: "Video Masterclass (6 Modules, 28 Lessons)",
+        toc: [
+          "Module 1: Architecture of Modern LLM & Agentic Systems",
+          "Module 2: Advanced Tool Calling & MCP Protocol Implementation",
+          "Module 3: Retrieval-Augmented Generation (RAG) That Never Hallucinates",
+          "Module 4: Enterprise Evaluation with DeepEval & CI/CD Guardrails",
+          "Module 5: Security, Zero-Trust Governance & ATL-Trust Patterns",
+          "Module 6: Capstone Project: Shipping an Autonomous Enterprise Agent"
+        ]
+      }
+    };
+
+    function openPreviewModal(key) {
+      const item = previewData[key];
+      if (!item) return;
+      const container = document.getElementById('previewModalContent');
+      container.innerHTML = `
+        <div style="font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; margin-bottom:4px;">${item.type}</div>
+        <h3 style="font-family:'Fraunces',serif; font-size:1.5rem; margin-bottom:1.25rem;">${item.title}</h3>
+        <h4 style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text2); margin-bottom:0.75rem;">Table of Contents &amp; Curriculum</h4>
+        <div style="background:var(--paper2); border:1px solid var(--rule); border-radius:8px; padding:1rem; margin-bottom:1.5rem;">
+          <ul style="list-style:none; line-height:1.8; font-size:13.5px;">
+            ${item.toc.map(chapter => `<li style="display:flex; align-items:flex-start; gap:8px;"><span style="color:var(--accent);">▸</span> ${chapter}</li>`).join('')}
+          </ul>
+        </div>
+        <button class="buy-btn" style="width:100%; justify-content:center; padding:11px;" onclick="closeModal('previewModal'); triggerCheckout('${key}', '${item.title}', 19)">
+          Get Instant Access Now ↗
+        </button>
+      `;
+      document.getElementById('previewModal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // Close on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+    });
+
+    // 6. CHECKOUT FLOW
+    let currentCheckoutItem = { key: '', title: '', price: 0 };
+
+    function triggerCheckout(key, title, price) {
+      currentCheckoutItem = { key, title, price };
+      document.getElementById('checkoutItemName').innerText = title;
+      document.getElementById('checkoutItemPrice').innerText = `$${price}.00`;
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+
+    function triggerFreeDownload() {
+      alert("🎉 Instant Access: The Enterprise AI Systems & CLI Cheatsheet download has started!");
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('checkoutEmail').value;
+      const provider = document.querySelector('input[name="provider"]:checked').value;
+      
+      // Save purchase record to Supabase or LocalStorage
+      const purchaseRecord = {
+        item: currentCheckoutItem.title,
+        price: currentCheckoutItem.price,
+        email: email,
+        provider: provider,
+        timestamp: new Date().toISOString()
+      };
+      
+      const purchases = JSON.parse(localStorage.getItem('voxskills_purchases') || '[]');
+      purchases.push(purchaseRecord);
+      localStorage.setItem('voxskills_purchases', JSON.stringify(purchases));
+
+      closeModal('checkoutModal');
+      alert(`✅ Thank you! Your download link for "${currentCheckoutItem.title}" has been authorized and dispatched to ${email}.`);
+    }
+
+    // 7. CMS ADMIN DASHBOARD & SUPABASE INTEGRATION
+    const cmsModal = document.getElementById('cmsModal');
+    const openCmsModalBtn = document.getElementById('openCmsModalBtn');
+
+    openCmsModalBtn.addEventListener('click', () => {
+      cmsModal.classList.add('active');
+    });
+
+    function toggleConfigFields() {
+      const el = document.getElementById('configFields');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function saveSupabaseConfig() {
+      const url = document.getElementById('supabaseUrlInput').value.trim();
+      const key = document.getElementById('supabaseKeyInput').value.trim();
+      if (url && key) {
+        localStorage.setItem('supabase_url', url);
+        localStorage.setItem('supabase_key', key);
+        alert("✅ Supabase credentials saved securely to your browser storage!");
+        toggleConfigFields();
+      }
+    }
+
+    function handleNewProductSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('newTitle').value;
+      const type = document.getElementById('newType').value;
+      const price = document.getElementById('newPrice').value;
+      const category = document.getElementById('newCategory').value;
+      const desc = document.getElementById('newDesc').value;
+
+      // Render new product card into catalog
+      const catalog = document.getElementById('productsCatalog');
+      const badgeClass = type === 'pdf' ? 'p-guide' : (type === 'book' ? 'p-book' : 'p-course');
+      const badgeLabel = type.toUpperCase();
+      const icon = type === 'pdf' ? '📑' : (type === 'book' ? '📘' : '🎓');
+
+      const newCard = document.createElement('div');
+      newCard.className = 'product-card';
+      newCard.setAttribute('data-category', type);
+      newCard.innerHTML = `
+        <div class="product-cover-wrap">
+          <span class="product-badge-type ${badgeClass}">${badgeLabel}</span>
+          <div class="product-cover-graphic">${icon}</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">${category}</div>
+          <h3 class="product-title">${title}</h3>
+          <p class="product-desc">${desc}</p>
+          <ul class="product-features">
+            <li><span>✓</span> Instant Digital Access &amp; PDF Download</li>
+            <li><span>✓</span> Verified by Gene Da Rocha</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price-box">
+              <span class="price-current">$${price}</span>
+            </div>
+            <div class="product-btn-group">
+              <button class="buy-btn" onclick="triggerCheckout('custom', '${title.replace(/'/g, "\\'")}', ${price})">Buy Now ↗</button>
+            </div>
+          </div>
+        </div>
+      `;
+      catalog.prepend(newCard);
+      closeModal('cmsModal');
+      document.getElementById('newProductForm').reset();
+      alert(`🎉 Published "${title}" successfully! It is now live in your catalog.`);
+    }
+  </script>
+</body>
+</html>

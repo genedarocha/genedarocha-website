@@ -11,6 +11,7 @@
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon-option1.svg">
+  <meta name="google-site-verification" content="google77bdf644ff5db111">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
@@ -2001,6 +2002,32 @@
       flex-shrink: 0;
     }
 
+    /* VOLVO CYBERSECURITY: winner card */
+    .hack-card.hc-volvo {
+      flex-direction: row;
+      align-items: stretch;
+      border-top: 3px solid #d99b00;
+    }
+
+    .hc-volvo-accent {
+      width: 6px;
+      background: linear-gradient(180deg, #d99b00, #f5c242);
+      flex-shrink: 0;
+    }
+
+    /* PAYPAL API: fintech dev card */
+    .hack-card.hc-paypal {
+      flex-direction: row;
+      align-items: stretch;
+      border-top: 3px solid #0070ba;
+    }
+
+    .hc-paypal-accent {
+      width: 6px;
+      background: linear-gradient(180deg, #0070ba, #00c896);
+      flex-shrink: 0;
+    }
+
     .hack-badge {
       display: inline-flex;
       align-items: center;
@@ -2025,6 +2052,18 @@
       color: var(--accent2);
       background: rgba(255, 92, 53, 0.08);
       border-color: rgba(255, 92, 53, 0.25);
+    }
+
+    .hb-gold {
+      color: #9a6700;
+      background: rgba(217, 155, 0, 0.1);
+      border-color: rgba(217, 155, 0, 0.3);
+    }
+
+    .hb-blue {
+      color: #005ea6;
+      background: rgba(0, 112, 186, 0.1);
+      border-color: rgba(0, 112, 186, 0.28);
     }
 
     .hack-title {
@@ -2160,13 +2199,70 @@
       margin-left: auto;
     }
 
+    .hack-win-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #9a6700;
+      background: rgba(217, 155, 0, 0.1);
+      border: 1px solid rgba(217, 155, 0, 0.3);
+      border-radius: 100px;
+      padding: 4px 10px;
+      margin-left: auto;
+    }
+
+    .hack-dev-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #005ea6;
+      background: rgba(0, 112, 186, 0.1);
+      border: 1px solid rgba(0, 112, 186, 0.28);
+      border-radius: 100px;
+      padding: 4px 10px;
+      margin-left: auto;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hb-gold,
+      .hack-win-pill {
+        color: #f5c242;
+        background: rgba(245, 184, 0, 0.14);
+        border-color: rgba(245, 184, 0, 0.32);
+      }
+
+      .hb-blue,
+      .hack-dev-pill {
+        color: #5cb3ff;
+        background: rgba(56, 160, 255, 0.14);
+        border-color: rgba(56, 160, 255, 0.32);
+      }
+    }
+
     @media (max-width: 768px) {
       .hack-card.hc-neuro {
         flex-direction: column;
       }
 
-      .hack-card.hc-pg {
+      .hack-card.hc-pg,
+      .hack-card.hc-volvo,
+      .hack-card.hc-paypal {
         flex-direction: column;
+      }
+
+      .hc-pg-accent,
+      .hc-volvo-accent,
+      .hc-paypal-accent {
+        width: 100%;
+        height: 4px;
       }
 
       .hc-image-panel {
@@ -3243,6 +3339,13 @@
         <div class="nav-dropdown-wrap">
           <a href="skills/index.html" class="nav-link dropdown-trigger">Website &amp; AI Skills <span class="chevron">▼</span></a>
           <div class="nav-dropdown">
+            <a href="academy/index.html" class="dropdown-item" style="background:var(--accent-light); border:1px solid rgba(91,79,255,0.2);">
+              <span class="di-icon">🎓</span>
+              <div class="di-info">
+                <span class="di-name" style="color:var(--accent);">VoxSkills Academy &amp; Labs</span>
+                <span class="di-desc">Interactive AI/Linux labs, PDF playbooks &amp; courses</span>
+              </div>
+            </a>
             <a href="skills/index.html" class="dropdown-item">
               <span class="di-icon">💡</span>
               <div class="di-info">
@@ -3313,6 +3416,7 @@
             </a>
           </div>
         </div>
+        <a href="academy/index.html" class="nav-link" style="color:var(--accent); font-weight:600;">Academy &amp; Labs</a>
         <a href="#offers" class="nav-link">Ways to Work</a>
         <a href="#voxstar" class="nav-link">ATL-Trust</a>
         <a href="hackathons.html" class="nav-link">Hackathons</a>
@@ -3348,6 +3452,7 @@
           <span class="acc-chevron">▼</span>
         </button>
         <div class="mobile-acc-content">
+          <a href="academy/index.html" style="color:var(--accent); font-weight:700;">🎓 VoxSkills Academy &amp; Labs</a>
           <a href="skills/index.html">💡 Skills Overview Hub</a>
           <a href="skills/ai-architecture.html">🏛️ AI Architecture &amp; Integration</a>
           <a href="skills/ai-development.html">🤖 AI Development &amp; Agents</a>
@@ -4179,7 +4284,7 @@
           <div class="section-num">08 / Hackathons</div>
           <h2 class="section-title">Built under<br><em>pressure. Shipped.</em></h2>
         </div>
-        <p class="section-body">Two hackathon projects involving genuine invention. One filed for a UK patent. Both working, live, and publicly verifiable.</p>
+        <p class="section-body">Four hackathon and developer builds spanning applied AI, enterprise cybersecurity, and FinTech — including a UK patent-pending invention and a winning Volvo internal hackathon entry.</p>
       </div>
 
       <div class="hack-grid-v">
@@ -4285,6 +4390,81 @@
             </div>
             <div class="hack-footer">
               <span class="hack-role">Research · Security Engineering</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── VOLVO INTERNAL CYBERSECURITY HACKATHON ── -->
+        <div class="hack-card hc-volvo reveal" style="transition-delay:0.14s">
+          <div class="hc-volvo-accent"></div>
+          <div class="hc-body">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+              <div>
+                <div class="hack-badge hb-gold" style="margin-bottom:0.6rem">🏆 Volvo Internal Hackathon · Winner</div>
+                <div class="hack-title">Volvo Internal Cybersecurity Hackathon</div>
+                <div class="hack-sub">Enterprise Cybersecurity · Internal Engineering Team</div>
+              </div>
+              <div class="hack-win-pill">🥇 Winner · Internal Team</div>
+            </div>
+            <p class="hack-desc">Won Volvo's internal hackathon collaborating with an internal engineering team on an enterprise cybersecurity solution. Built under hackathon pressure to strengthen security posture and solve practical security challenges across enterprise workflows.</p>
+            <div class="hack-detail-grid">
+              <div class="hdg-item">
+                <div class="hdg-label">🏆 Outcome</div>
+                <div class="hdg-value">Won Volvo's internal hackathon competing alongside internal engineering teams.</div>
+              </div>
+              <div class="hdg-item">
+                <div class="hdg-label">🔐 Security Focus</div>
+                <div class="hdg-value">Enterprise cybersecurity engineering built collaboratively with an internal Volvo team.</div>
+              </div>
+            </div>
+            <div class="hack-chips">
+              <span class="chip">Cybersecurity</span>
+              <span class="chip">Volvo Internal Hackathon</span>
+              <span class="chip">Winner</span>
+              <span class="chip">Internal Team</span>
+              <span class="chip">Enterprise Security</span>
+            </div>
+            <div class="hack-footer">
+              <a href="hackathons.html" class="btn-filled" style="font-size:13px;padding:10px 20px">View All Hackathons ↗</a>
+              <span class="hack-role">Winner · Internal Team · Cybersecurity</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PAYPAL API MONEY-SAVING & BAD DEBT TOOL ── -->
+        <div class="hack-card hc-paypal reveal" style="transition-delay:0.2s">
+          <div class="hc-paypal-accent"></div>
+          <div class="hc-body">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+              <div>
+                <div class="hack-badge hb-blue" style="margin-bottom:0.6rem">💳 Dev · PayPal API · FinTech</div>
+                <div class="hack-title">PayPal API Money-Saving &amp; Bad Debt Tool</div>
+                <div class="hack-sub">Payment Auditing · Cost Optimization · Bad Debt Detection</div>
+              </div>
+              <div class="hack-dev-pill">⚙️ In Development</div>
+            </div>
+            <p class="hack-desc">A money-saving developer tool built on PayPal APIs that checks payment activity and transaction flows to see where monies can be saved and identify potential bad debts early before they impact cash flow.</p>
+            <div class="hack-detail-grid">
+              <div class="hdg-item">
+                <div class="hdg-label">💰 Savings Identification</div>
+                <div class="hdg-value">Uses PayPal APIs to audit payment histories and transaction flows to spot where monies can be saved.</div>
+              </div>
+              <div class="hdg-item">
+                <div class="hdg-label">🚨 Bad Debt Detection</div>
+                <div class="hdg-value">Monitors payment statuses, failed settlements, and overdue balances to identify potential bad debts early.</div>
+              </div>
+            </div>
+            <div class="hack-chips">
+              <span class="chip">PayPal API</span>
+              <span class="chip">Payment Auditing</span>
+              <span class="chip">Money-Saving Analytics</span>
+              <span class="chip">Bad Debt Detection</span>
+              <span class="chip">FinTech</span>
+              <span class="chip">In Development</span>
+            </div>
+            <div class="hack-footer">
+              <a href="hackathons.html" class="btn-filled" style="font-size:13px;padding:10px 20px">View All Hackathons ↗</a>
+              <span class="hack-role">Dev · PayPal API · FinTech</span>
             </div>
           </div>
         </div>

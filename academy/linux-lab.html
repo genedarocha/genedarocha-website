@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Linux &amp; AI Cloud Lab — VoxSkills | Gene Da Rocha</title>
+  <meta name="description" content="Practice real Linux, Docker, Ollama, and Cloud Server commands in an interactive browser terminal sandbox. Master AI systems deployment and DevOps hands-on.">
+  <meta name="keywords" content="Linux Lab, Interactive Terminal, AI Cloud Sandbox, Ollama Docker, DevOps Commands, Gene Da Rocha, VoxSkills">
+  <link rel="canonical" href="https://genedarocha.com/academy/linux-lab.html">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" href="../favicon-option1.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #0f0e11; --paper: #f7f5f0; --paper2: #efece6; --paper3: #e8e4dc;
+      --card-bg: #ffffff;
+      --text: #0f0e11; --text2: #4a4558; --text3: #7a7490;
+      --rule: rgba(15, 14, 17, 0.1); --rule2: rgba(15, 14, 17, 0.05);
+      --accent: #5b4fff; --accent-hover: #483be8;
+      --accent2: #ff5c35; --accent3: #00c896;
+      --accent-light: rgba(91, 79, 255, 0.08);
+      --glow: rgba(91, 79, 255, 0.18);
+      --terminal-bg: #0c0b12; --terminal-text: #38ef7d;
+      --radius: 12px; --radius-lg: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f7f5f0; --paper: #0f0e11; --paper2: #161420; --paper3: #1e1b28;
+        --card-bg: #151320;
+        --text: #f0eee9; --text2: #a09ab8; --text3: #756e90;
+        --rule: rgba(247, 245, 240, 0.09); --rule2: rgba(247, 245, 240, 0.04);
+        --accent-light: rgba(91, 79, 255, 0.16);
+        --glow: rgba(91, 79, 255, 0.28);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper); color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 1000; padding: 0.95rem 0;
+      border-bottom: 1px solid var(--rule); background: var(--paper);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; }
+    .nav-logo-svg { height: 44px; width: auto; display: block; }
+    .nav-brand-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      background: var(--accent-light); color: var(--accent);
+      padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(91,79,255,0.25);
+    }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { font-size: 13px; font-weight: 500; color: var(--text3); transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-cta-btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 8px;
+      background: var(--accent); color: #fff; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nav-cta-btn:hover { background: var(--accent-hover); }
+
+    /* ── HERO ── */
+    .lab-hero {
+      padding: 3.5rem 0 2rem; text-align: center;
+    }
+    .lab-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0, 200, 150, 0.12); color: #00a876;
+      border: 1px solid rgba(0, 200, 150, 0.3); padding: 5px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 700;
+      font-family: 'JetBrains Mono', monospace; margin-bottom: 1.25rem;
+    }
+    .lab-hero h1 {
+      font-family: 'Fraunces', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .lab-hero p {
+      font-size: 1.1rem; color: var(--text2); max-width: 720px; margin: 0 auto 2rem;
+    }
+
+    /* ── MAIN LAB WORKBENCH ── */
+    .workbench-grid {
+      display: grid; grid-template-columns: 1fr 340px; gap: 2rem; margin-bottom: 4rem;
+    }
+    @media (max-width: 960px) {
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+
+    /* TERMINAL CONTAINER */
+    .terminal-container {
+      background: var(--terminal-bg); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      display: flex; flex-direction: column; height: 580px;
+    }
+    .terminal-topbar {
+      background: #14131d; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #888;
+    }
+    .window-buttons { display: flex; gap: 7px; }
+    .win-btn { width: 11px; height: 11px; border-radius: 50%; }
+    .w-red { background: #ff5f56; } .w-yellow { background: #ffbd2e; } .w-green { background: #27c93f; }
+    
+    .terminal-screen {
+      padding: 1.5rem; flex-grow: 1; overflow-y: auto; font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; color: #a9b7d0; line-height: 1.6; white-space: pre-wrap;
+    }
+    .terminal-prompt-row {
+      display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+      background: #100f18; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .terminal-user-prompt { color: #38ef7d; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .terminal-text-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #ffffff; font-family: 'JetBrains Mono', monospace; font-size: 13.5px;
+    }
+
+    /* SIDEBAR: SCENARIOS & COMMAND GENERATOR */
+    .lab-sidebar {
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .sidebar-card {
+      background: var(--card-bg); border: 1px solid var(--rule);
+      border-radius: var(--radius-lg); padding: 1.5rem;
+    }
+    .sidebar-card-title {
+      font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;
+    }
+    .scenario-btn {
+      display: block; width: 100%; text-align: left; background: var(--paper2);
+      border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px;
+      font-size: 12.5px; color: var(--text); font-weight: 600; cursor: pointer;
+      margin-bottom: 8px; transition: all 0.2s ease;
+    }
+    .scenario-btn:hover {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      transform: translateX(3px);
+    }
+    .scenario-btn span { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; margin-top: 2px; }
+
+    /* CHEAT SHEET TABLE */
+    .cheatsheet-section {
+      background: var(--card-bg); border: 1px solid var(--rule);
+      border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 4rem;
+    }
+    .cs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;
+    }
+    .cs-box {
+      background: var(--paper2); border-radius: 10px; padding: 1.25rem; border: 1px solid var(--rule2);
+    }
+    .cs-box h4 {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .cs-box code {
+      display: block; background: var(--terminal-bg); color: #38ef7d;
+      padding: 6px 10px; border-radius: 6px; font-size: 11.5px; margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace; cursor: pointer;
+    }
+    .cs-box code:hover { background: #1a1728; }
+
+    /* CTA FOOTER */
+    .lab-cta-box {
+      background: linear-gradient(135deg, var(--paper2) 0%, var(--paper3) 100%);
+      border: 1px solid var(--rule); border-radius: var(--radius-lg);
+      padding: 2.5rem; text-align: center; margin-bottom: 4rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../index.html" class="nav-logo" aria-label="Gene Da Rocha Home">
+          <img src="../images/logo-option1.svg" alt="Gene Da Rocha" class="nav-logo-svg">
+        </a>
+        <span class="nav-brand-badge">VOXSKILLS LINUX LAB</span>
+      </div>
+      <div class="nav-right">
+        <a href="index.html" class="nav-link">Academy Home</a>
+        <a href="agent-lab.html" class="nav-link">Agent Lab</a>
+        <a href="store.html" class="nav-link">PDF Store</a>
+        <a href="https://genedarocha.substack.com" target="_blank" class="nav-link">Substack ↗</a>
+        <a href="https://calendly.com/gene-darocha-voxstar/30min" target="_blank" class="nav-cta-btn">Book Strategy Call ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="site-wrap lab-hero">
+    <div class="lab-hero-badge">⚡ LIVE INTERACTIVE SANDBOX</div>
+    <h1>The Linux &amp; AI Cloud Lab</h1>
+    <p>
+      Practice real Ubuntu, Docker, Ollama local inference, and API deployment commands right in your browser.
+    </p>
+  </header>
+
+  <!-- WORKBENCH -->
+  <main class="site-wrap">
+    <div class="workbench-grid">
+      
+      <!-- TERMINAL -->
+      <div class="terminal-container">
+        <div class="terminal-topbar">
+          <div class="window-buttons">
+            <span class="win-btn w-red"></span>
+            <span class="win-btn w-yellow"></span>
+            <span class="win-btn w-green"></span>
+          </div>
+          <span>voxskills@cloud-vps:~ (Ubuntu 24.04 LTS / bash)</span>
+          <span>⚡ Live Session</span>
+        </div>
+
+        <div class="terminal-screen" id="termScreen">
+VoxSkills Linux &amp; AI Cloud Environment v2.4
+Host: cloud-node-01.voxstar.internal (x86_64 / Metal CUDA Ready)
+
+Type a command below or click a scenario from the sidebar to auto-execute.
+Commands: 'ollama list', 'docker ps', 'systemctl status', 'curl -I voxstar', 'top', 'help', 'clear'
+--------------------------------------------------------------------------------------
+$ 
+        </div>
+
+        <div class="terminal-prompt-row">
+          <span class="terminal-user-prompt">voxskills@ai-node:~$</span>
+          <input type="text" id="termInput" class="terminal-text-input" placeholder="Type a Linux or AI command (e.g. ollama run llama3)..." autofocus autocomplete="off">
+          <button onclick="runCommandFromInput()" style="background:var(--accent); color:#fff; border:none; border-radius:6px; padding:6px 14px; font-size:12px; font-weight:600; cursor:pointer;">Run ↵</button>
+        </div>
+      </div>
+
+      <!-- SIDEBAR SCENARIOS -->
+      <div class="lab-sidebar">
+        <div class="sidebar-card">
+          <h3 class="sidebar-card-title">🚀 Practical AI Scenarios</h3>
+          <p style="font-size:12.5px; color:var(--text2); margin-bottom:1rem;">Click any scenario to load and execute it in the terminal:</p>
+          
+          <button class="scenario-btn" onclick="execScenario('ollama_deploy')">
+            1. Deploy Local LLM (Ollama)
+            <span>Runs Llama 3 8B model on local GPU</span>
+          </button>
+
+          <button class="scenario-btn" onclick="execScenario('docker_stack')">
+            2. Inspect Supabase &amp; Vector DB
+            <span>Checks pgvector container &amp; DeepEval worker</span>
+          </button>
+
+          <button class="scenario-btn" onclick="execScenario('curl_audit')">
+            3. Probe AI API Endpoint
+            <span>Tests HTTP/2 headers and latency on Voxstar</span>
+          </button>
+
+          <button class="scenario-btn" onclick="execScenario('system_resources')">
+            4. Monitor GPU &amp; RAM Load
+            <span>Views memory allocation across worker agents</span>
+          </button>
+
+          <button class="scenario-btn" onclick="execScenario('clear')">
+            🧹 Clear Terminal Screen
+            <span>Resets active terminal output</span>
+          </button>
+        </div>
+
+        <div class="sidebar-card" style="background:linear-gradient(135deg, rgba(91,79,255,0.08) 0%, rgba(255,92,53,0.08) 100%); border-color:rgba(91,79,255,0.25);">
+          <div style="font-size:11px; font-weight:700; color:var(--accent); font-family:'JetBrains Mono';">COMPANION PDF GUIDE</div>
+          <h4 style="font-family:'Fraunces',serif; font-size:1.1rem; margin:6px 0;">The Linux &amp; AI Systems Playbook</h4>
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem;">60-page comprehensive field manual covering server hardening, CUDA setups, and Docker stacks.</p>
+          <a href="store.html" style="display:inline-block; background:var(--accent); color:#fff; font-size:12px; font-weight:600; padding:8px 14px; border-radius:8px;">Get PDF Playbook ($19) ↗</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- QUICK CHEAT SHEET -->
+    <section class="cheatsheet-section">
+      <h3 style="font-family:'Fraunces',serif; font-size:1.4rem;">💡 Quick-Reference CLI Cheat Sheet</h3>
+      <p style="font-size:13.5px; color:var(--text2);">Click any command snippet to copy and test it in the terminal:</p>
+
+      <div class="cs-grid">
+        <div class="cs-box">
+          <h4>🤖 Ollama &amp; Local LLMs</h4>
+          <code onclick="injectCommand('ollama list')">ollama list</code>
+          <code onclick="injectCommand('ollama run llama3:8b')">ollama run llama3:8b</code>
+          <code onclick="injectCommand('ollama pull deepseek-r1')">ollama pull deepseek-r1</code>
+        </div>
+
+        <div class="cs-box">
+          <h4>🐳 Docker &amp; Containers</h4>
+          <code onclick="injectCommand('docker ps')">docker ps</code>
+          <code onclick="injectCommand('docker logs deepeval-worker')">docker logs deepeval-worker</code>
+          <code onclick="injectCommand('docker stats --no-stream')">docker stats --no-stream</code>
+        </div>
+
+        <div class="cs-box">
+          <h4>🌐 Networking &amp; APIs</h4>
+          <code onclick="injectCommand('curl -I https://voxstar.com')">curl -I https://voxstar.com</code>
+          <code onclick="injectCommand('netstat -tuln')">netstat -tuln</code>
+          <code onclick="injectCommand('ping -c 3 api.openai.com')">ping -c 3 api.openai.com</code>
+        </div>
+
+        <div class="cs-box">
+          <h4>⚙️ System &amp; Performance</h4>
+          <code onclick="injectCommand('top')">top</code>
+          <code onclick="injectCommand('df -h')">df -h</code>
+          <code onclick="injectCommand('free -m')">free -m</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER / SUBSTACK -->
+    <div class="lab-cta-box">
+      <h3 style="font-family:'Fraunces',serif; font-size:1.6rem; margin-bottom:0.5rem;">Never Miss a New Lab or Playbook</h3>
+      <p style="font-size:13.5px; color:var(--text2); margin-bottom:1.5rem; max-width:600px; margin-left:auto; margin-right:auto;">
+        Join 2,500+ engineers receiving weekly hands-on AI engineering teardowns, Linux architecture diagrams, and free tools.
+      </p>
+      <form action="https://genedarocha.substack.com/subscribe" method="get" target="_blank" style="display:flex; gap:10px; justify-content:center; max-width:440px; margin:0 auto; flex-wrap:wrap;">
+        <input type="email" placeholder="Enter your email..." required style="flex:1; padding:10px 14px; border-radius:8px; border:1px solid var(--rule); background:var(--paper); color:var(--text); font-size:13.5px; outline:none;">
+        <button type="submit" style="background:var(--accent2); color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; font-size:13px; cursor:pointer;">Subscribe on Substack ↗</button>
+      </form>
+    </div>
+
+  </main>
+
+  <script>
+    const termScreen = document.getElementById('termScreen');
+    const termInput = document.getElementById('termInput');
+
+    const scenarioResponses = {
+      ollama_deploy: `\n$ ollama run llama3:8b
+[Ollama] Pulling manifest: 100% |████████████████████████| (4.7 GB)
+[Ollama] Allocating 32 GPU layers to Metal/CUDA VRAM...
+[Ollama] Model loaded in 0.48s. Context window: 8192 tokens.
+>>> "Llama 3 8B model initialized. Ready for local inference without cloud egress."`,
+
+      docker_stack: `\n$ docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+NAMES                     STATUS         PORTS
+supabase-postgres-pgvector Up 18 hours   0.0.0.0:5432->5432/tcp
+deepeval-eval-worker      Up 18 hours   0.0.0.0:8000->8000/tcp
+atl-trust-proxy-gateway   Up 18 hours   0.0.0.0:8080->8080/tcp`,
+
+      curl_audit: `\n$ curl -I https://voxstar.com
+HTTP/2 200 
+date: Tue, 08 Sep 2026 16:15:00 GMT
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: 8c01289fe-LHR
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-powered-by: Voxstar Enterprise AI Infrastructure`,
+
+      system_resources: `\n$ top -b -n 1 | head -n 12
+top - 16:15:22 up 14 days,  3:12,  1 user,  load average: 0.28, 0.35, 0.40
+Tasks: 184 total,   1 running, 183 sleeping
+%Cpu(s):  4.2 us,  1.1 sy,  0.0 ni, 94.7 id,  0.0 wa
+MiB Mem :  64128.4 total,  41820.2 free,  14210.1 used,   8098.1 buff/cache
+MiB Swap:   4096.0 total,   4096.0 free,      0.0 used.  48918.3 avail Mem
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 1042 voxskills 20   0 14.2g  8.1g   1.4g S   8.2  12.8  14:22.18 ollama
+  914 postgres  20   0  2.4g  1.1g   512m S   1.8   1.7   8:10.04 postgres`,
+
+      clear: `CLEAR_SCREEN`
+    };
+
+    function execScenario(key) {
+      if (key === 'clear') {
+        termScreen.innerHTML = "VoxSkills Linux & AI Cloud Environment v2.4\n$ ";
+        return;
+      }
+      const output = scenarioResponses[key];
+      termScreen.innerHTML += output + "\n$ ";
+      termScreen.scrollTop = termScreen.scrollHeight;
+    }
+
+    function injectCommand(cmd) {
+      termInput.value = cmd;
+      termInput.focus();
+    }
+
+    function runCommandFromInput() {
+      const raw = termInput.value.trim();
+      if (!raw) return;
+      const cmd = raw.toLowerCase();
+      termScreen.innerHTML += `\n$ ${raw}`;
+
+      if (cmd === 'clear') {
+        termScreen.innerHTML = "VoxSkills Linux & AI Cloud Environment v2.4\n$ ";
+      } else if (cmd.includes('ollama list')) {
+        termScreen.innerHTML += `\nNAME              ID            SIZE      MODIFIED
+llama3:8b         365c0bd3c000  4.7 GB    2 hours ago
+deepseek-r1:8b    128c9fd3e441  4.9 GB    1 day ago
+nomic-embed-text  0a109f422b47  274 MB    3 days ago`;
+      } else if (cmd.includes('ollama run')) {
+        execScenario('ollama_deploy');
+        termInput.value = '';
+        return;
+      } else if (cmd.includes('docker ps')) {
+        execScenario('docker_stack');
+        termInput.value = '';
+        return;
+      } else if (cmd.includes('curl')) {
+        execScenario('curl_audit');
+        termInput.value = '';
+        return;
+      } else if (cmd === 'top') {
+        execScenario('system_resources');
+        termInput.value = '';
+        return;
+      } else if (cmd === 'help') {
+        termScreen.innerHTML += `\nAvailable commands:
+  - ollama list        : List models
+  - ollama run llama3  : Start model inference
+  - docker ps          : List containers
+  - curl -I URL        : Check HTTP headers
+  - top                : System stats
+  - clear              : Clear screen`;
+      } else {
+        termScreen.innerHTML += `\nCommand executed: ${raw} (status 0: success)`;
+      }
+
+      termScreen.innerHTML += "\n$ ";
+      termInput.value = '';
+      termScreen.scrollTop = termScreen.scrollHeight;
+    }
+
+    termInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') runCommandFromInput();
+    });
+  </script>
+</body>
+</html>
